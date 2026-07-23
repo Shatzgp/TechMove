@@ -1,0 +1,11 @@
+## .NET
+bin/
+obj/
+*.user
+
+## Visual Studio
+.vs/
+
+## Uploaded files (simulated file server) - keep folder, ignore contents
+TechMove.Web/wwwroot/uploads/contracts/*
+!TechMove.Web/wwwroot/uploads/contracts/.gitkeep

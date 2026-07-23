@@ -1,0 +1,69 @@
+@model ContractFilterViewModel
+@{
+    ViewData["Title"] = "Contracts";
+}
+
+<h1>Contracts</h1>
+<p><a asp-action="Create" class="btn btn-primary btn-sm">+ New Contract</a></p>
+
+<form method="get" class="row g-2 mb-3 align-items-end">
+    <div class="col-auto">
+        <label class="form-label">Start Date From</label>
+        <input type="date" name="startDateFrom" class="form-control" value="@Model.StartDateFrom?.ToString("yyyy-MM-dd")" />
+    </div>
+    <div class="col-auto">
+        <label class="form-label">Start Date To</label>
+        <input type="date" name="startDateTo" class="form-control" value="@Model.StartDateTo?.ToString("yyyy-MM-dd")" />
+    </div>
+    <div class="col-auto">
+        <label class="form-label">Status</label>
+        <select name="status" class="form-select" asp-items="Html.GetEnumSelectList<ContractStatus>()">
+            <option value="">-- Any --</option>
+        </select>
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-outline-primary">Filter</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Clear</a>
+    </div>
+</form>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Client</th>
+            <th>Start</th>
+            <th>End</th>
+            <th>Status</th>
+            <th>Service Level</th>
+            <th>Agreement</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model.Results)
+    {
+        <tr>
+            <td>@item.Client?.Name</td>
+            <td>@item.StartDate.ToShortDateString()</td>
+            <td>@item.EndDate.ToShortDateString()</td>
+            <td>@item.Status</td>
+            <td>@item.ServiceLevel</td>
+            <td>
+                @if (item.HasSignedAgreement)
+                {
+                    <a asp-action="DownloadAgreement" asp-route-id="@item.Id">Download PDF</a>
+                }
+                else
+                {
+                    <span class="text-muted">None</span>
+                }
+            </td>
+            <td>
+                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary">Details</a>
+                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary">Edit</a>
+                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">Delete</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

@@ -1,0 +1,33 @@
+@model ServiceRequestCreateViewModel
+@{
+    ViewData["Title"] = "New Service Request";
+}
+
+<h1>New Service Request</h1>
+
+<div asp-validation-summary="All" class="text-danger"></div>
+
+<form asp-action="Create" method="post">
+    <div class="mb-3">
+        <label class="form-label">Contract</label>
+        <select asp-for="ContractId" class="form-select" asp-items="Model.AvailableContracts"></select>
+        <div class="form-text">Contracts that are Expired or On Hold are disabled and cannot receive new requests.</div>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Description" class="form-label"></label>
+        <textarea asp-for="Description" class="form-control"></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="CostUsd" class="form-label"></label>
+        <div class="input-group" style="max-width: 300px;">
+            <span class="input-group-text">$</span>
+            <input asp-for="CostUsd" class="form-control" type="number" step="0.01" />
+        </div>
+        <span asp-validation-for="CostUsd" class="text-danger"></span>
+        <div class="form-text">The current USD → ZAR rate is fetched automatically and the local cost is calculated and saved.</div>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Create</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

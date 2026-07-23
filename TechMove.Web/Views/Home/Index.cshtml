@@ -1,0 +1,36 @@
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<h1>TechMove Prototype</h1>
+<p class="text-muted">Monolithic ASP.NET Core MVC prototype — Clients, Contracts, and Service Requests.</p>
+
+<div class="row mt-4">
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5 class="card-title">Clients</h5>
+                <p class="display-6">@ViewBag.ClientCount</p>
+                <a asp-controller="Clients" asp-action="Index" class="btn btn-outline-primary btn-sm">View Clients</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5 class="card-title">Contracts</h5>
+                <p class="display-6">@ViewBag.ContractCount</p>
+                <a asp-controller="Contracts" asp-action="Index" class="btn btn-outline-primary btn-sm">View Contracts</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5 class="card-title">Service Requests</h5>
+                <p class="display-6">@ViewBag.ServiceRequestCount</p>
+                <a asp-controller="ServiceRequests" asp-action="Index" class="btn btn-outline-primary btn-sm">View Requests</a>
+            </div>
+        </div>
+    </div>
+</div>

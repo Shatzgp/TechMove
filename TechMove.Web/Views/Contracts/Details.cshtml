@@ -1,0 +1,56 @@
+@model Contract
+@{
+    ViewData["Title"] = "Contract Details";
+}
+
+<h1>Contract: @Model.Client?.Name</h1>
+<dl class="row">
+    <dt class="col-sm-3">Start Date</dt>
+    <dd class="col-sm-9">@Model.StartDate.ToShortDateString()</dd>
+    <dt class="col-sm-3">End Date</dt>
+    <dd class="col-sm-9">@Model.EndDate.ToShortDateString()</dd>
+    <dt class="col-sm-3">Status</dt>
+    <dd class="col-sm-9">@Model.Status</dd>
+    <dt class="col-sm-3">Service Level</dt>
+    <dd class="col-sm-9">@Model.ServiceLevel</dd>
+    <dt class="col-sm-3">Signed Agreement</dt>
+    <dd class="col-sm-9">
+        @if (Model.HasSignedAgreement)
+        {
+            <a asp-action="DownloadAgreement" asp-route-id="@Model.Id">Download @Model.SignedAgreementOriginalFileName</a>
+        }
+        else
+        {
+            <span class="text-muted">Not uploaded</span>
+        }
+    </dd>
+</dl>
+
+@if (Model.Status is ContractStatus.Expired or ContractStatus.OnHold)
+{
+    <div class="alert alert-warning">
+        New Service Requests cannot be created against this contract while it is <strong>@Model.Status</strong>.
+    </div>
+}
+
+<h4>Service Requests</h4>
+<table class="table table-sm">
+    <thead>
+        <tr><th>Description</th><th>Cost (USD)</th><th>Cost (ZAR)</th><th>Status</th><th></th></tr>
+    </thead>
+    <tbody>
+    @foreach (var sr in Model.ServiceRequests)
+    {
+        <tr>
+            <td>@sr.Description</td>
+            <td>$ @sr.CostUsd.ToString("N2")</td>
+            <td>R @sr.CostZar.ToString("N2")</td>
+            <td>@sr.Status</td>
+            <td><a asp-controller="ServiceRequests" asp-action="Details" asp-route-id="@sr.Id">View</a></td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-secondary">Edit</a>
+<a asp-action="Index" class="btn btn-secondary">Back to List</a>
